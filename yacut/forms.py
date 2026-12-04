@@ -5,7 +5,7 @@ from flask_wtf.file import FileAllowed, MultipleFileField
 from wtforms import StringField, ValidationError
 from wtforms.validators import DataRequired, Length, Optional
 
-from yacut_app.constant import (
+from yacut.constant import (
     FORM_CUSTOM__INVALID_SHORT_ID_MESSAGE,
     FORM_CUSTOM_MAX_LENGTH,
     FORM_CUSTOM_MIN_LENGTH,
@@ -18,8 +18,7 @@ from yacut_app.constant import (
     FORM_ORIGINAL_MIN_LENGTH,
     FORM_ORIGINAL_REQUIRED_MESSAGE,
 )
-
-from .models import URLMap
+from yacut.models import URLMap
 
 
 class OriginalForm(FlaskForm):

@@ -1,11 +1,10 @@
 from flask import redirect, render_template, request
 
-from yacut_app.forms import FilesForm, OriginalForm
-from yacut_app.models import URLMap
-from yacut_app.utils import get_unique_short_id
-from yacut_app.yandexdisk import async_upload_files_to_yandexdisk
-
-from . import app, db
+from yacut import app, db
+from yacut.forms import FilesForm, OriginalForm
+from yacut.models import URLMap
+from yacut.utils import get_unique_short_id
+from yacut.yandexdisk import async_upload_files_to_yandexdisk
 
 
 @app.route('/')

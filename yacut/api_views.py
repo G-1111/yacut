@@ -2,18 +2,17 @@ import re
 
 from flask import jsonify, request
 
-from yacut_app.constant import (
+from yacut import app, db
+from yacut.constant import (
     API_ADD_LINK_ALREADY_EXISTS_MESSAGE,
     API_ADD_LINK_MISSING_FIELDS_MESSAG,
     API_ADD_LINK_REQUIRED_URL_MESSAGE,
     API_GET_LINK_NOT_FOUND_MESSAGE,
     API_INVALID_SHORT_ID_MESSAGE,
 )
-from yacut_app.utils import get_unique_short_id
-
-from . import app, db
-from .error_handlers import InvalidAPIUsage
-from .models import URLMap
+from yacut.error_handlers import InvalidAPIUsage
+from yacut.models import URLMap
+from yacut.utils import get_unique_short_id
 
 
 @app.route('/api/id/<string:short_id>/', methods=['GET'])

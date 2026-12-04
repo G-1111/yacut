@@ -1,8 +1,8 @@
 from random import choices
 from string import ascii_letters, digits
 
-from yacut_app.constant import UTILS_AUTO_SHORT_LENGTH
-from yacut_app.models import URLMap
+from yacut.constant import UTILS_AUTO_SHORT_LENGTH
+from yacut.models import URLMap
 
 
 def generate_short_id():

@@ -2,8 +2,8 @@ from datetime import datetime, timezone
 
 from flask import request
 
-from yacut_app import db
-from yacut_app.constant import (
+from yacut import db
+from yacut.constant import (
     MODEL_URLMAP_ORIGINAL_MAX_LENGTH,
     MODEL_URLMAP_SHORT_MAX_LENGTH,
 )

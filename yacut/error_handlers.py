@@ -1,6 +1,6 @@
 from flask import jsonify, render_template
 
-from . import app, db
+from yacut import app, db
 
 
 @app.errorhandler(400)
