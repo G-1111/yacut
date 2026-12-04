@@ -18,7 +18,7 @@ class URLMap(db.Model):
         nullable=False
     )
     timestamp = db.Column(
-        db.DateTime, index=True, default=datetime.now(timezone.utc)
+        db.DateTime, index=True, default=lambda: datetime.now(timezone.utc)
     )
 
     def to_dict(self):
