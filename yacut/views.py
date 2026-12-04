@@ -38,7 +38,7 @@ def add_link():
     return render_template('index.html', form=form)
 
 
-@app.route('/upload', methods=['GET', 'POST'])
+@app.route('/files', methods=['GET', 'POST'])
 async def add_image():
     form = FilesForm()
 
