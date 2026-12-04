@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+  YaCut - укоротитель ссылок
+{% endblock %}
+
+{% block content %}
+
+<section class="container my-5 px-4">
+
+  <h1 class="text-center">
+    <span style="color:red">Ya</span>Cut
+  </h1>
+
+  <p class="text-center my-4">
+    Создайте короткую ссылку автоматически или предложите свой вариант
+  </p>
+
+  <div class="container">
+    <div class="row my-3">
+      <div class="col-sm"></div>
+
+      <div class="col-sm">
+
+        <form method="POST" action="{{ url_for('add_link') }}">
+
+          {{ form.hidden_tag() }}
+
+          <div>
+            <div>
+              {{ form.original_link(
+                class="form-control form-control-lg py-2 mb-3",
+                placeholder="Длинная ссылка"
+              ) }}
+
+              {% for error in form.original_link.errors %}
+                <p><span style="color:red">{{ error }}</span></p>
+              {% endfor %}
+            </div>
+
+            <div>
+              {{ form.custom_id(
+                class="form-control form-control-lg py-2 mb-3",
+                placeholder="Ваш вариант короткой ссылки"
+              ) }}
+
+              {% for error in form.custom_id.errors %}
+                <p><span style="color:red">{{ error }}</span></p>
+              {% endfor %}
+            </div>
+
+            {% if form.csrf_token is defined %}
+              {% for error in form.csrf_token.errors %}
+                <p>{{ error }}</p>
+              {% endfor %}
+            {% endif %}
+
+            <input type="submit" class="btn btn-primary" value="Создать">
+
+          </div>
+        </form>
+
+      </div>
+
+      <div class="col-sm"></div>
+    </div>
+  </div>
+
+  {% if short %}
+    <div class="container">
+      <div class="row">
+        <div class="col-sm"></div>
+
+        <div class="col-sm">
+          <h5 class="text-center">
+            Ваша новая ссылка готова:
+          </h5>
+          <p class="text-center">
+            <a href="{{ request.url_root }}{{ short }}" target="_blank" rel="noopener noreferrer">
+              {{ request.url_root }}{{ short }}
+            </a>
+          </p>
+        </div>
+        <div class="col-sm"></div>
+      </div>
+    </div>
+  {% endif %}
+
+</section>
+
+{% endblock %}

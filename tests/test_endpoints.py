@@ -1,7 +1,8 @@
-import pytest
 from http import HTTPStatus
 
-from yacut.models import URLMap
+import pytest
+
+from yacut_app.models import URLMap
 
 PY_URL = 'https://www.python.org'
 TEST_BASE_URL = 'http://localhost'
