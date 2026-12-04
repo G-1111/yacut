@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from flask import request
 
@@ -17,7 +17,9 @@ class URLMap(db.Model):
         unique=True,
         nullable=False
     )
-    timestamp = db.Column(db.DateTime, index=True, default=datetime.utcnow)
+    timestamp = db.Column(
+        db.DateTime, index=True, default=datetime.now(timezone.utc)
+    )
 
     def to_dict(self):
         print(request.url_root + self.short)
