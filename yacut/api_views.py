@@ -7,9 +7,12 @@ from yacut.constant import (
     API_ADD_LINK_MISSING_FIELDS_MESSAG,
     API_ADD_LINK_REQUIRED_URL_MESSAGE,
     API_GET_LINK_NOT_FOUND_MESSAGE,
+    API_INTERNAL_SERVER_ERROR_MESSAGE,
 )
 from yacut.error_handlers import InvalidAPIUsage
 from yacut.models import URLMap
+
+from .exceptions import ShortIDGenerationError, URLMapError
 
 
 @app.route('/api/id/<string:short_id>/', methods=['GET'])
@@ -35,6 +38,16 @@ def create_link():
             API_ADD_LINK_REQUIRED_URL_MESSAGE, HTTPStatus.BAD_REQUEST
         )
 
-    urlmap = URLMap.create(data.get('url'), data.get('custom_id'))
+    try:
+        urlmap = URLMap.create(data.get('url'), data.get('custom_id'))
+    except ShortIDGenerationError as error:
+        raise InvalidAPIUsage(str(error), HTTPStatus.SERVICE_UNAVAILABLE)
+    except URLMapError as error:
+        raise InvalidAPIUsage(str(error), HTTPStatus.BAD_REQUEST)
+    except Exception:
+        raise InvalidAPIUsage(
+            API_INTERNAL_SERVER_ERROR_MESSAGE,
+            HTTPStatus.INTERNAL_SERVER_ERROR
+        )
 
     return jsonify(urlmap.to_dict()), HTTPStatus.CREATED

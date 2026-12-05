@@ -1,6 +1,5 @@
 import re
 from datetime import datetime, timezone
-from http import HTTPStatus
 
 from flask import url_for
 
@@ -14,7 +13,11 @@ from yacut.constant import (
     MODEL_URLMAP_ORIGINAL_MAX_LENGTH,
     MODEL_URLMAP_SHORT_MAX_LENGTH,
 )
-from yacut.error_handlers import InvalidAPIUsage
+from yacut.exceptions import (
+    InvalidShortIDError,
+    ShortIDAlreadyExistsError,
+    ShortIDGenerationError,
+)
 from yacut.utils import generate_short_id
 
 
@@ -41,23 +44,20 @@ class URLMap(db.Model):
             if not URLMap.get_by_short(short):
                 return short
 
-        raise InvalidAPIUsage(
+        raise ShortIDGenerationError(
             MODEL_SHORT_ID_GENERATION_ERROR_MESSAGE,
-            HTTPStatus.SERVICE_UNAVAILABLE
         )
 
     @staticmethod
     def create(original, short=None):
         if short and URLMap.get_by_short(short) is not None:
-            raise InvalidAPIUsage(
+            raise ShortIDAlreadyExistsError(
                 API_ADD_LINK_ALREADY_EXISTS_MESSAGE,
-                HTTPStatus.BAD_REQUEST
             )
 
         if short and not re.fullmatch(API_SHORT_ID_PATTERN, short):
-            raise InvalidAPIUsage(
+            raise InvalidShortIDError(
                 API_INVALID_SHORT_ID_MESSAGE,
-                HTTPStatus.BAD_REQUEST
             )
 
         if not short:

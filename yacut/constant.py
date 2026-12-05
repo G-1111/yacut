@@ -6,6 +6,7 @@ API_ADD_LINK_ALREADY_EXISTS_MESSAGE = (
 API_ADD_LINK_REQUIRED_URL_MESSAGE = '"url" является обязательным полем!'
 API_INVALID_SHORT_ID_MESSAGE = 'Указано недопустимое имя для короткой ссылки'
 API_SHORT_ID_PATTERN = r'[a-zA-Z0-9]{1,16}'
+API_INTERNAL_SERVER_ERROR_MESSAGE = 'Внутренняя ошибка сервера.'
 
 MODEL_URLMAP_ORIGINAL_MAX_LENGTH = 6
 MODEL_URLMAP_SHORT_MAX_LENGTH = 64

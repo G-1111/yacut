@@ -1,6 +1,7 @@
-from flask import redirect, render_template
+from flask import flash, redirect, render_template
 
 from yacut import app, db
+from yacut.exceptions import URLMapError
 from yacut.forms import FilesForm, OriginalForm
 from yacut.models import URLMap
 from yacut.yandexdisk import async_upload_files_to_yandexdisk
@@ -19,12 +20,16 @@ def add_link():
     if form.validate_on_submit():
         data = form.data
 
-        urlmap = URLMap.create(data.get(
-            'original_link'), data.get('custom_id')
-        )
-
-        return render_template(
-            'index.html', form=form, short=urlmap.get_short_url())
+        try:
+            urlmap = URLMap.create(data.get(
+                'original_link'), data.get('custom_id')
+            )
+        except URLMapError as error:
+            flash(str(error))
+        else:
+            return render_template(
+                'index.html', form=form, short=urlmap.get_short_url()
+            )
 
     return render_template('index.html', form=form)
 
@@ -39,14 +44,16 @@ async def add_image():
         files = []
 
         for file, url in zip(form.files.data, urls):
-            urlmap = URLMap.create(original=url)
+            try:
+                urlmap = URLMap.create(original=url)
+            except URLMapError as error:
+                flash(str(error))
+                continue
 
             files.append({
                 'name': file.filename,
                 'url': urlmap.get_short_url()
             })
-
-        db.session.commit()
 
         return render_template('upload.html', form=form, urls=files)
 
