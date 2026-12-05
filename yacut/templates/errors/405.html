@@ -3,10 +3,10 @@
 {% block title %}405 - Метод не разрешён{% endblock %}
 
 {% block content %}
-<section class="container text-center my-5">
-    <h1 class="display-1 text-danger">405</h1>
-    <h2>Метод не разрешён</h2>
-    <p>Данный метод запроса не поддерживается.</p>
-    <a href="/" class="btn btn-primary">На главную</a>
+<section>
+  <h1 class="display-1 text-danger">405</h1>
+  <h2>Метод не разрешён</h2>
+  <p>Данный метод запроса не поддерживается.</p>
+  <a href="{{ url_for('index_view') }}" class="btn btn-primary">На главную</a>
 </section>
 {% endblock %}

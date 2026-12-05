@@ -1,9 +1,8 @@
-from flask import redirect, render_template, request
+from flask import redirect, render_template
 
 from yacut import app, db
 from yacut.forms import FilesForm, OriginalForm
 from yacut.models import URLMap
-from yacut.utils import get_unique_short_id
 from yacut.yandexdisk import async_upload_files_to_yandexdisk
 
 
@@ -20,20 +19,12 @@ def add_link():
     if form.validate_on_submit():
         data = form.data
 
-        if not data.get('custom_id'):
-            short = get_unique_short_id()
-            data['custom_id'] = short
-
-        urlmap = URLMap(
-            original=data['original_link'],
-            short=data['custom_id']
+        urlmap = URLMap.create(data.get(
+            'original_link'), data.get('custom_id')
         )
 
-        db.session.add(urlmap)
-        db.session.commit()
-
         return render_template(
-            'index.html', form=form, short=urlmap.short)
+            'index.html', form=form, short=urlmap.get_short_url())
 
     return render_template('index.html', form=form)
 
@@ -48,14 +39,11 @@ async def add_image():
         files = []
 
         for file, url in zip(form.files.data, urls):
-            short = get_unique_short_id()
-
-            urlmap = URLMap(original=url, short=short)
-            db.session.add(urlmap)
+            urlmap = URLMap.create(original=url)
 
             files.append({
                 'name': file.filename,
-                'url': request.url_root + short
+                'url': urlmap.get_short_url()
             })
 
         db.session.commit()

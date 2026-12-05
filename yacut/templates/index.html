@@ -7,7 +7,7 @@
 
 {% block content %}
 
-<section class="container my-5 px-4">
+<section>
 
   <h1 class="text-center">
     <span style="color:red">Ya</span>Cut
@@ -77,8 +77,8 @@
             Ваша новая ссылка готова:
           </h5>
           <p class="text-center">
-            <a href="{{ request.url_root }}{{ short }}" target="_blank" rel="noopener noreferrer">
-              {{ request.url_root }}{{ short }}
+            <a href="{{ short }}" target="_blank" rel="noopener noreferrer">
+              {{ short }}
             </a>
           </p>
         </div>

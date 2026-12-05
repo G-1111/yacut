@@ -61,5 +61,4 @@ async def upload_file_and_get_url(session, image):
         response.raise_for_status()
         data = await response.json()
         url = data['href']
-        print('YANDEX STATUS:', response.status)
     return url
