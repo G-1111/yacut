@@ -1,6 +1,6 @@
 from flask import flash, redirect, render_template
 
-from yacut import app, db
+from yacut import app
 from yacut.exceptions import URLMapError
 from yacut.forms import FilesForm, OriginalForm
 from yacut.models import URLMap
