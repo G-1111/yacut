@@ -32,7 +32,7 @@ FORM_CUSTOM__INVALID_SHORT_ID_MESSAGE = (
     'Указано недопустимое имя для короткой ссылки'
 )
 FORM_FILES_FIELD = ('files',)
-ALLOWED_EXTENSIONS = ('.jpg', '.jpeg', '.png')
+ALLOWED_EXTENSIONS = ('jpg', 'jpeg', 'png',)
 FORM_FILES_MESSAGE = (
     f'Выберите файлы с расширением {", ".join(ALLOWED_EXTENSIONS)}'
 )

@@ -36,7 +36,7 @@ async def async_upload_files_to_yandexdisk(images):
 
 
 async def upload_file_and_get_url(session, image):
-    path = f'app: /{image.filename}'
+    path = f'app:/{image.filename}'
 
     async with session.get(
         REQUEST_UPLOAD_URL,
