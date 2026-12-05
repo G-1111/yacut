@@ -55,6 +55,7 @@ class OriginalForm(FlaskForm):
 class FilesForm(FlaskForm):
     files = MultipleFileField(
         validators=[
+            DataRequired(message=FORM_ORIGINAL_REQUIRED_MESSAGE),
             FileAllowed(ALLOWED_EXTENSIONS, message=(FORM_FILES_MESSAGE))
         ]
     )
